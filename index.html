@@ -4,6 +4,7 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="相手との距離に合わせて、雑談のネタを3つ提案します。初対面で話題に困ったときに。">
     <title>しゃべログ - トークテーマ提案アプリ</title>
     <link rel="stylesheet" href="style.css">
 </head>
@@ -13,36 +14,40 @@
         <header>
             <div class="header-container">
                 <h1 id="title_text">しゃべログ</h1>
-                <button class="shuffle-button" onclick="shuffle();"><span class="shuffle-icon">↻</span> シャッフル</button>
+                <button type="button" id="shuffle-button" class="shuffle-button"><span class="shuffle-icon" aria-hidden="true">↻</span> シャッフル</button>
             </div>
         </header>
 
-        <section class="theme-section">
-            <div class="themes-container">
-                <div class="theme-card">
-                    <h2 id="thema1_text" class="theme-text">テーマ1</h2>
-                </div>
-                <div class="theme-card">
-                    <h2 id="thema2_text" class="theme-text">テーマ2</h2>
-                </div>
-                <div class="theme-card">
-                    <h2 id="thema3_text" class="theme-text">テーマ3</h2>
-                </div>
-            </div>
+        <fieldset class="distance-section">
+            <legend>相手との距離</legend>
+            <div id="distance-container" class="distance-container"></div>
+            <p id="distance-description" class="distance-description"></p>
+        </fieldset>
+
+        <section class="theme-section" aria-live="polite">
+            <div id="themes-container" class="themes-container"></div>
         </section>
 
         <section class="category-section">
-            <h2>カテゴリ</h2>
-            <div id="category-container" class="category-container">
-                <!-- カテゴリチェックボックスがJSで動的に追加されます -->
+            <div class="category-heading-container">
+                <h2>話したいカテゴリ</h2>
+                <button type="button" id="reset-button" class="category-button">リセット</button>
             </div>
+            <p class="category-note">選ばなければ、全部から提案します</p>
+            <div id="wanted-container" class="category-container"></div>
+
+            <details class="avoid-section">
+                <summary>避けたい話題を選ぶ</summary>
+                <div id="avoided-container" class="category-container"></div>
+            </details>
         </section>
-        
+
         <footer>
             <p>&copy; 2025 しゃべログ</p>
         </footer>
     </div>
 
+    <script src="./themes.js"></script>
     <script src="./script.js"></script>
 </body>
 

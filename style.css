@@ -44,6 +44,63 @@ header {
     color: #7f8c8d;
 }
 
+/* 相手との距離 */
+.distance-section {
+    border: none;
+    margin-bottom: 25px;
+    text-align: center;
+}
+
+.distance-section legend {
+    margin: 0 auto 8px;
+    font-weight: bold;
+    color: #2c3e50;
+}
+
+.distance-container {
+    display: flex;
+    max-width: 480px;
+    margin: 0 auto;
+    background-color: #e0e0e0;
+    border-radius: 30px;
+    padding: 4px;
+}
+
+.distance-item {
+    flex: 1;
+    position: relative;
+}
+
+/* 見た目は隠すが、キーボードと読み上げでは使えるように残す */
+.distance-item input {
+    position: absolute;
+    opacity: 0;
+}
+
+.distance-item label {
+    display: block;
+    padding: 8px 4px;
+    border-radius: 30px;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+.distance-item input:checked + label {
+    background-color: white;
+    font-weight: bold;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.2);
+}
+
+.distance-item input:focus-visible + label {
+    outline: 2px solid #3498db;
+}
+
+.distance-description {
+    margin-top: 8px;
+    font-size: 0.85rem;
+    color: #546e7a;
+}
+
 /* カテゴリセクション */
 .category-section {
     margin-bottom: 30px;
@@ -72,11 +129,6 @@ header {
     gap: 10px;
 }
 
-.category-buttons {
-    display: flex;
-    gap: 10px;
-}
-
 .category-button {
     padding: 5px 10px;
     background-color: #ecf0f1;
@@ -92,18 +144,18 @@ header {
     background-color: #dcdde1;
 }
 
-.category-item {
+.category-container > div {
     display: flex;
     align-items: center;
     margin-right: 10px;
     margin-bottom: 10px;
 }
 
-.category-item input[type="checkbox"] {
+.category-container > div input[type="checkbox"] {
     margin-right: 5px;
 }
 
-.category-item label {
+.category-container > div label {
     cursor: pointer;
     padding: 5px 10px;
     background-color: #ecf0f1;
@@ -111,16 +163,34 @@ header {
     transition: background-color 0.3s;
 }
 
-.category-item input[type="checkbox"]:checked + label {
+.category-container > div input[type="checkbox"]:checked + label {
     background-color: #3498db;
     color: white;
 }
 
-.category-description {
-    margin-bottom: 15px;
-    font-size: 0.9rem;
-    color: #7f8c8d;
-    font-style: italic;
+.category-note {
+    margin: -8px 0 12px;
+    font-size: 0.85rem;
+    color: #546e7a;
+}
+
+.avoid-section {
+    margin-top: 10px;
+}
+
+.avoid-section summary {
+    cursor: pointer;
+    color: #2c3e50;
+    margin-bottom: 10px;
+}
+
+#avoided-container input:checked + label {
+    background-color: #c0392b;
+}
+
+.empty-message {
+    padding: 30px 10px;
+    text-align: center;
 }
 
 /* テーマセクション */
@@ -166,8 +236,6 @@ header {
     border-radius: 8px;
     box-shadow: 0 3px 10px rgba(255, 152, 0, 0.15); /* オレンジがかった影 */
     text-align: center;
-    cursor: pointer;
-    transition: transform 0.3s, box-shadow 0.3s;
     position: relative; /* 「おすすめ！」ラベルの位置決めのため */
     display: flex;
     align-items: center;
@@ -261,7 +329,7 @@ footer {
         font-size: 1.3rem;
     }
     
-    .category-item label {
+    .category-container > div label {
         font-size: 0.9rem;
     }
     
@@ -308,12 +376,12 @@ footer {
         gap: 5px;
     }
     
-    .category-item {
+    .category-container > div {
         margin-right: 5px;
         margin-bottom: 5px;
     }
     
-    .category-item label {
+    .category-container > div label {
         padding: 4px 8px;
         font-size: 0.8rem;
     }
@@ -322,10 +390,6 @@ footer {
         flex-direction: row;
         justify-content: space-between;
         align-items: center;
-    }
-    
-    .category-buttons {
-        margin-top: 0;
     }
     
     .category-button {
@@ -349,6 +413,7 @@ footer {
     
     .recommend-label {
         font-size: 0.7rem;
+        right: 0; /* 画面の外にはみ出して横スクロールが出るのを防ぐ */
         padding: 3px 8px;
     }
     
