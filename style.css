@@ -296,13 +296,58 @@ header {
 
 .dialog-buttons {
     display: flex;
+    flex-wrap: wrap;
     justify-content: center;
     gap: 12px;
     margin: 20px 0 10px;
 }
 
+.dialog-buttons .shuffle-button {
+    flex-basis: 100%;
+}
+
 .dialog-close {
-    padding: 8px 20px;
+    margin-top: 14px;
+    padding: 6px;
+    border: none;
+    background: none;
+    color: #546e7a;
+    font-size: 0.95rem;
+    text-decoration: underline;
+    cursor: pointer;
+}
+
+.rated-section {
+    margin-top: 12px;
+    padding: 12px;
+    border-radius: 8px;
+    background-color: white;
+    font-size: 0.9rem;
+}
+
+.rated-section summary {
+    cursor: pointer;
+}
+
+.rated-section ul {
+    list-style: none;
+    margin: 8px 0;
+}
+
+.rated-section li button {
+    width: 100%;
+    padding: 10px 4px;
+    border: none;
+    border-bottom: 1px solid #eee;
+    background: none;
+    color: #2c3e50;
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+}
+
+.dialog-sub-button {
+    padding: 8px 16px;
     border: 1px solid #ccc;
     border-radius: 30px;
     background-color: white;

@@ -3,6 +3,7 @@
   "private": true,
   "scripts": {
     "test": "node --test",
+    "remove-themes": "node scripts/remove-themes.js && node scripts/sw-version.js",
     "update-sw": "node scripts/sw-version.js"
   }
 }

@@ -2,7 +2,7 @@
 
 const PREFIX = 'shabelog-';
 // ASSETS の中身から決まる版。npm run update-sw で更新する
-const VERSION = 'ea0c979760f9';
+const VERSION = 'e2194525478f';
 const CACHE = PREFIX + VERSION;
 const ASSETS = [
     './',

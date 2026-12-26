@@ -52,6 +52,18 @@
             <button type="button" id="talked-reset-button" class="category-button">もう一度出す</button>
         </p>
 
+        <details id="good-section" class="rated-section" hidden>
+            <summary>盛り上がったテーマ：<span id="good-count"></span>件</summary>
+            <ul id="good-list"></ul>
+        </details>
+
+        <details id="bad-section" class="rated-section" hidden>
+            <summary>いまいちなテーマ：<span id="bad-count"></span>件</summary>
+            <ul id="bad-list"></ul>
+            <button type="button" id="bad-copy-button" class="category-button">一覧をコピー</button>
+            <span id="bad-copy-result" role="status"></span>
+        </details>
+
         <footer>
             <p>&copy; 2025 しゃべログ</p>
         </footer>
@@ -62,10 +74,12 @@
         <p class="dialog-lead">続けて聞くなら</p>
         <ul id="dialog-questions"></ul>
         <div class="dialog-buttons">
-            <button type="button" id="talked-button" class="shuffle-button">話した！</button>
-            <button type="button" id="close-button" class="dialog-close">閉じる</button>
+            <button type="button" id="good-button" class="shuffle-button">盛り上がった！</button>
+            <button type="button" id="talked-button" class="dialog-sub-button">話した</button>
+            <button type="button" id="bad-button" class="dialog-sub-button">いまいち</button>
         </div>
-        <p class="dialog-note">「話した！」を押すと、次から出なくなります</p>
+        <p class="dialog-note">どれかを押すと、次から出なくなります</p>
+        <button type="button" id="close-button" class="dialog-close">閉じる</button>
     </dialog>
 
     <script src="./themes.js"></script>
