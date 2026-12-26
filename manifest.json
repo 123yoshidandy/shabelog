@@ -1,0 +1,15 @@
+{
+  "name": "しゃべログ",
+  "short_name": "しゃべログ",
+  "description": "相手との距離に合わせて、雑談のネタを3つ提案します。",
+  "lang": "ja",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f5f5f5",
+  "theme_color": "#ff9800",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}

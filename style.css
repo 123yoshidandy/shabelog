@@ -241,10 +241,84 @@ header {
     align-items: center;
     justify-content: center;
     min-height: 100px; /* 最低の高さを設定 */
+    border: none;
+    font-family: inherit;
+    line-height: inherit;
+    cursor: pointer;
+}
+
+.theme-card:focus-visible {
+    outline: 3px solid #3498db;
+}
+
+.theme-hint,
+.talked-section {
+    text-align: center;
+    font-size: 0.85rem;
+    color: #546e7a;
+}
+
+/* テーマを大きく表示する */
+.theme-dialog {
+    width: min(560px, calc(100% - 24px));
+    margin: auto;
+    padding: 32px 20px 20px;
+    border: none;
+    border-radius: 16px;
+    text-align: center;
+    color: #333;
+}
+
+.theme-dialog::backdrop {
+    background-color: rgba(0, 0, 0, 0.55);
+}
+
+.theme-dialog h2 {
+    font-size: 1.8rem;
+    line-height: 1.4;
+    color: #2c3e50;
+}
+
+.dialog-lead {
+    margin: 24px 0 8px;
+    font-size: 0.9rem;
+    color: #546e7a;
+}
+
+.theme-dialog li {
+    list-style: none;
+    margin-bottom: 10px;
+    padding: 12px;
+    border-radius: 8px;
+    background-color: #fff3e0;
+    font-size: 1.1rem;
+}
+
+.dialog-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    margin: 20px 0 10px;
+}
+
+.dialog-close {
+    padding: 8px 20px;
+    border: 1px solid #ccc;
+    border-radius: 30px;
+    background-color: white;
+    color: #333;
+    font-size: 1rem;
+    cursor: pointer;
+}
+
+.dialog-note {
+    font-size: 0.8rem;
+    color: #546e7a;
 }
 
 .theme-text {
     font-size: 1.2rem;
+    font-weight: bold;
     color: #2c3e50;
     width: 100%; /* カード全体を使用 */
 }

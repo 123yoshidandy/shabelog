@@ -6,6 +6,10 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="相手との距離に合わせて、雑談のネタを3つ提案します。初対面で話題に困ったときに。">
     <title>しゃべログ - トークテーマ提案アプリ</title>
+    <meta name="theme-color" content="#ff9800">
+    <link rel="manifest" href="manifest.json">
+    <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="icons/icon-192.png">
     <link rel="stylesheet" href="style.css">
 </head>
 
@@ -26,6 +30,7 @@
 
         <section class="theme-section" aria-live="polite">
             <div id="themes-container" class="themes-container"></div>
+            <p class="theme-hint">タップすると、続けて聞ける質問が出ます</p>
         </section>
 
         <section class="category-section">
@@ -42,10 +47,26 @@
             </details>
         </section>
 
+        <p id="talked-section" class="talked-section" hidden>
+            <span id="talked-count"></span>
+            <button type="button" id="talked-reset-button" class="category-button">もう一度出す</button>
+        </p>
+
         <footer>
             <p>&copy; 2025 しゃべログ</p>
         </footer>
     </div>
+
+    <dialog id="theme-dialog" class="theme-dialog" aria-labelledby="dialog-text">
+        <h2 id="dialog-text"></h2>
+        <p class="dialog-lead">続けて聞くなら</p>
+        <ul id="dialog-questions"></ul>
+        <div class="dialog-buttons">
+            <button type="button" id="talked-button" class="shuffle-button">話した！</button>
+            <button type="button" id="close-button" class="dialog-close">閉じる</button>
+        </div>
+        <p class="dialog-note">「話した！」を押すと、次から出なくなります</p>
+    </dialog>
 
     <script src="./themes.js"></script>
     <script src="./script.js"></script>

@@ -2,6 +2,7 @@
   "name": "shabelog",
   "private": true,
   "scripts": {
-    "test": "node --test"
+    "test": "node --test",
+    "update-sw": "node scripts/sw-version.js"
   }
 }
