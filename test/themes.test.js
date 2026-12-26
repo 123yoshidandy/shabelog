@@ -39,3 +39,10 @@ test('避けたいカテゴリは、話したいカテゴリより優先する',
     assert.ok(result.length > 0);
     assert.ok(result.every(t => t.categories.includes('FOOD') && !t.categories.includes('PLACE')));
 });
+
+test('どのテーマにも、続けて聞ける質問が2つある', () => {
+    for (const { text, questions } of themaList) {
+        assert.equal(new Set(questions).size, 2, text);
+        for (const q of questions) assert.match(q, /？$/, `${text}: ${q}`);
+    }
+});
